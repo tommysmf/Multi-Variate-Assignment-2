@@ -85,3 +85,7 @@ sum(apply(test.pc, 2, var)) / sum(apply(ctest, 2, var))
 
 # test scores are no longer exactly uncorrelated (rotation is not optimal for test)
 round(cor(test.pc[, 1:5]), 3)
+
+#save data for parts c and d
+save(ctrain, ctest, train.pc, test.pc, target.train, target.test, ncomp,
+     file = "ab.RData")
