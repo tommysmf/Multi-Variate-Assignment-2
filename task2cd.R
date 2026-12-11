@@ -94,7 +94,6 @@ pred_train <- predict(HDDA_fit, ctrain)
 pred_test <- predict(HDDA_fit, ctest)
 
 results <- rbind(results, evaluate("HDDA", pred_train$posterior[, 2], pred_test$posterior[, 2]))
-results
 
 #RF
 
@@ -148,3 +147,5 @@ pred_test <- predict(final_xgfit, dtest)
 
 results <- rbind(results, evaluate("XG BOOST", pred_train, pred_test))
 results
+
+save(results, file = "results.RData")
