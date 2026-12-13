@@ -1,0 +1,36 @@
+#Assignment 2: Task 1 - Group 17 
+
+#Data preparation 
+attach(scores_ess)
+View(scores_ess)
+anyNA(scores_ess)
+str(scores_ess)
+dim(scores_ess)
+
+#Convert Country to a categorical variable 
+scores_ess$country <- as.factor(scores_ess$country)
+
+#Rename variables for easier work 
+colnames(scores_ess) <- c("country", "religiousness","gender", "immigrants","gays", "trust")
+
+#Test difference between centroids  (pg. 60)
+lm.out <- lm(cbind(religiousness,gender,immigrants,gays,trust)~country,data=scores_ess)
+library(car)
+summary(Manova(lm.out),test="Wilks")
+
+#canonical discriminant analysis (pg. 61)
+install.packages("candisc")
+options(rgl.useNULL = TRUE) #open source needed to run candisc() on mac 
+library(candisc)
+candisc.out <- candisc(lm.out)
+print(candisc.out) 
+
+#investigation of the canonical coefficients  (pg. 64)
+candisc.out$coeffs.raw
+candisc.out$coeffs.std 
+candisc.out$structure 
+  
+
+#plot of the observations 
+plot(candisc.out)
+plot(candisc.out, type = "n")
